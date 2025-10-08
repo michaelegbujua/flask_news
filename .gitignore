@@ -3,5 +3,5 @@
 # Ignore environment variable files
 .env
 config.py
-flask_news/
+virv
     
