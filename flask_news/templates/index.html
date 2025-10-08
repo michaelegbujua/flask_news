@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block body %}
+
+<!--nav bar-->
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/">Mikky-News Blog</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav">
+        <a class="nav-link active" aria-current="page" href="/?query=latest">Home</a>
+        <a class="nav-link active" aria-current="page" href="/?query=US">US</a>
+        <a class="nav-link active" aria-current="page" href="/?query=world">World</a>
+        <a class="nav-link active" aria-current="page" href="/?query=finance">Finance</a>
+        <a class="nav-link active" aria-current="page" href="/?query=business">Business</a>
+        <a class="nav-link active" aria-current="page" href="/?query=sports">Sports</a>
+        <a class="nav-link active" aria-current="page" href="/?query=entertainment">Entertainment</a>
+        <a class="nav-link active" aria-current="page" href="/?query=health">Health</a>
+        <a class="nav-link active" aria-current="page" href="/?query=technology">Technology</a>
+      </div>
+    </div>
+  </div>
+</nav>
+<!--end of nav bar-->
+
+
+<!--container for news articles-->
+<div class="container">
+    <h1 class="my-4 text-center"> Welcome to Mikky-News Blog</h1>
+    <form class="form-inline justify-content-center mb-4" method="get" action="/">
+        <input class="form-control mr-5" type="text" name="query" value="{{query}}" placeholder="Search for news here...">
+        <button id="search-btn" class="btn btn-outline-primary" type="submit">Search</button>
+      </form>
+    <div class="row">
+        {% for article in articles %}
+         <div class="col-md-6">
+            <div class="card mb-4 news-article">
+                {% if article.urlToImage %}
+                <img src="{{article.urlToImage}}" alt="picture" class="card-img-top">
+                {% endif %}
+
+                <div class="card-body">
+                    <h5 class="card-title "><a href="{{article.url}}" target="_blank">{{article.title}}</a></h5>
+                    <p>{{article.description}}</p>
+
+
+                </div>
+
+            </div> 
+
+         </div>   
+
+        {% endfor %}
+    </div>
+   <p> michaelclarinet90@gmail.com</p>
+</div>
+
+{% endblock %}
